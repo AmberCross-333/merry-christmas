@@ -114,7 +114,8 @@ for(let i=0;i<=22;i++){const t=i/22,x=84+222*t,y=Math.max(103,189-(111-Math.abs(
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.classList.add('bulb');roof.append(c);bulbs.push(c)}
 function words(){const t=T[lang];document.documentElement.lang=lang;$('hello').textContent=t.hello;$('plug').textContent=t.plug;$('wish').textContent=t.wish;$('psst').textContent=card&&card.psst?card.psst[lang]:t.psst;$('lang').textContent=t.other;if(card)$('msg').textContent=card[lang]}
 $('lang').onclick=()=>{lang=lang=='en'?'es':'en';words()}
-$('plug').onclick=()=>{if(!card)return;B.classList.add('on');onAt=performance.now()
+let early=false
+$('plug').onclick=()=>{if(!card){early=true;return}B.classList.add('on');onAt=performance.now()
  bulbs.forEach((b,i)=>setTimeout(()=>{b.style.fill=COL[i%5];b.style.filter=`drop-shadow(0 0 5px ${COL[i%5]})`},still?0:i*70))
  document.querySelectorAll('.win').forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),still?0:900+i*380))}
 function heart(x,y){const h=document.createElementNS('http://www.w3.org/2000/svg','path');h.setAttribute('d',`M${x} ${y}c-3-7-13-5-11 3 1 5 7 8 11 12 4-4 10-7 11-12 2-8-8-10-11-3z`);h.classList.add('heart');h.style.setProperty('--dx',(Math.random()*30-10)+'px');$('hearts').append(h);setTimeout(()=>h.remove(),3400)}
@@ -145,9 +146,9 @@ function draw(t){g.clearRect(0,0,W,H);wind*=.985
 const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
 async function open(){try{const k=un(location.hash.slice(1));if(k.length!=16)throw 0
  const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',k))].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')
- const e=(await(await fetch('cards.json')).json())[id],key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])
+ const e=(await(await fetch('cards.json').catch(()=>new Promise(r=>setTimeout(r,1500)).then(()=>fetch('cards.json')))).json())[id],key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt'])
  card=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(e.iv)},key,un(e.ct))))}catch{B.classList.add('lost')}
- words();size();requestAnimationFrame(draw)}
+ words();size();requestAnimationFrame(draw);if(early&&card)$('plug').onclick()}
 addEventListener('hashchange',()=>location.reload())
 open()
 </script></body></html>
