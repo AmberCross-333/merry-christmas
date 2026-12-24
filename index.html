@@ -41,6 +41,7 @@ svg{position:absolute;bottom:-1px;left:50%;height:64%;width:auto;transform:trans
 .on #house{transform-origin:50% 100%;animation:wake .8s 1.8s}@keyframes wake{30%{transform:scale(1.03,.95)}60%{transform:scale(.98,1.04)}}
 .pal.hop{transform-origin:50% 100%;animation:hop .65s}@keyframes hop{20%{transform:scale(1.08,.88)}50%{transform:translateY(-26px) scale(.96,1.06)}80%{transform:scale(1.05,.93)}}
 .heart{fill:#ff8c98;transform-box:fill-box;animation:up 3.4s ease-out forwards}@keyframes up{0%{opacity:0;transform:translate(0,6px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-74px) scale(1.25)}}
+.bot,.isbot .dog{display:none}.isbot .bot{display:inline}
 #psst{margin-top:18px;font-size:17px;color:#4b5f87}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px + env(safe-area-inset-bottom));text-align:center}
@@ -88,7 +89,7 @@ main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px 
   <ellipse cx="52" cy="250" rx="4.500" ry="3" fill="#ffb3b8"/><ellipse cx="81" cy="250" rx="4.500" ry="3" fill="#ffb3b8"/>
   <path d="M65 245l15 4-15 3z" fill="#ff9f4a"/><path d="M59 254q7 6 14 0" fill="none" stroke="#26314b" stroke-width="2" stroke-linecap="round"/>
   <path d="M46 229q0-22 20-22t20 22z" fill="#3f7d57"/><rect x="42" y="223" width="48" height="10" rx="5" fill="#fbf1df"/><circle cx="66" cy="205" r="7" fill="#fbf1df"/></g>
- <g id="puppy" class="pal" role="button" tabindex="0" aria-label="Puppy"><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
+ <g id="puppy" class="pal" role="button" tabindex="0" aria-label="Puppy"><g class="dog"><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
   <path class="tail" d="M344 300q18-4 16-20"/>
   <path d="M302 318q-4-40 20-40t24 40z" fill="#d99a5b"/><path d="M312 318q-2-28 10-28t10 28z" fill="#fbeedb"/>
   <ellipse cx="311" cy="316" rx="8" ry="5" fill="#fbeedb"/><ellipse cx="333" cy="316" rx="8" ry="5" fill="#fbeedb"/>
@@ -98,6 +99,15 @@ main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px 
   <ellipse cx="322" cy="266" rx="4.500" ry="3.300" fill="#26314b"/><path d="M319 275h6v4a3 3 0 0 1-6 0z" fill="#ff8c98"/><path d="M315 272q3.500 4 7 0 3.500 4 7 0" fill="none" stroke="#26314b" stroke-width="1.800" stroke-linecap="round"/>
   <path d="M304 284q18 9 36 0l1 6q-19 9-38 0z" fill="#3f7d57"/><circle cx="322" cy="292" r="4" fill="#ffd166"/>
   <path d="M305 243q2-26 24-26 14 1 18 16-9-6-10 10z" fill="#e0564b"/><rect x="301" y="238" width="42" height="9" rx="4.500" fill="#fff8ea"/><circle cx="348" cy="236" r="5.500" fill="#fff8ea"/></g>
+  <g class="bot"><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
+  <path class="tail" style="stroke:#7fb7c9;stroke-width:6" d="M345 296q15-2 15-17"/><path d="M299 296q-12 4-11 15" fill="none" stroke="#7fb7c9" stroke-width="6" stroke-linecap="round"/>
+  <rect x="308" y="308" width="11" height="11" rx="4" fill="#5b93a6"/><rect x="326" y="308" width="11" height="11" rx="4" fill="#5b93a6"/>
+  <rect x="300" y="280" width="44" height="32" rx="12" fill="#9ed3e2"/><path d="M322 304c-9-6-10-13-5-14 3 0 5 3 5 4 0-1 2-4 5-4 5 1 4 8-5 14z" fill="#ff8c98"/>
+  <rect x="294" y="240" width="56" height="42" rx="16" fill="#9ed3e2"/><rect x="300" y="247" width="44" height="28" rx="11" fill="#26314b"/>
+  <circle cx="293" cy="262" r="5" fill="#5b93a6"/><circle cx="351" cy="262" r="5" fill="#5b93a6"/>
+  <g class="blink"><circle cx="312" cy="258" r="5" fill="#8ff0d2"/><circle cx="332" cy="258" r="5" fill="#8ff0d2"/><circle cx="313.500" cy="256" r="1.600" fill="#fff"/><circle cx="333.500" cy="256" r="1.600" fill="#fff"/></g>
+  <path d="M316 267q6 5 12 0" fill="none" stroke="#8ff0d2" stroke-width="2.200" stroke-linecap="round"/>
+  <path d="M305 243q2-26 24-26 14 1 18 16-9-6-10 10z" fill="#e0564b"/><rect x="301" y="238" width="42" height="9" rx="4.500" fill="#fff8ea"/><circle cx="348" cy="236" r="5.500" fill="#fff8ea"/></g></g>
 </svg>
 <div id="hello">Merry Christmas,</div><canvas id="c"></canvas></div>
 <main><button id="plug" type="button">Turn on the lights</button>
@@ -112,7 +122,7 @@ let card=null,lang=(navigator.language||'').startsWith('es')?'es':'en',onAt=0
 const roof=$('bulbs'),bulbs=[]
 for(let i=0;i<=22;i++){const t=i/22,x=84+222*t,y=Math.max(103,189-(111-Math.abs(x-195))*.87)+(i%2)*2
  const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.classList.add('bulb');roof.append(c);bulbs.push(c)}
-function words(){const t=T[lang];document.documentElement.lang=lang;$('hello').textContent=t.hello;$('plug').textContent=t.plug;$('wish').textContent=t.wish;$('psst').textContent=card&&card.psst?card.psst[lang]:t.psst;$('lang').textContent=t.other;if(card)$('msg').textContent=card[lang]}
+function words(){const t=T[lang];B.classList.toggle('isbot',!!(card&&card.bot));$('puppy').setAttribute('aria-label',card&&card.bot?'Robot':'Puppy');document.documentElement.lang=lang;$('hello').textContent=t.hello;$('plug').textContent=t.plug;$('wish').textContent=t.wish;$('psst').textContent=card&&card.psst?card.psst[lang]:t.psst;$('lang').textContent=t.other;if(card)$('msg').textContent=card[lang]}
 $('lang').onclick=()=>{lang=lang=='en'?'es':'en';words()}
 let early=false
 $('plug').onclick=()=>{if(!card){early=true;return}B.classList.add('on');onAt=performance.now()
