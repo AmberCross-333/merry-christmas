@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b1730">
 <title>Merry Christmas from Amber</title>
+<link rel="icon" href="data:,">
 <meta property="og:title" content="Merry Christmas from Amber">
 <meta property="og:description" content="Tap to turn on the lights.">
 <meta property="og:image" content="https://ambercross-333.github.io/merry-christmas/card.png">
@@ -34,12 +35,17 @@ svg{position:absolute;bottom:-1px;left:50%;height:64%;width:auto;transform:trans
 .pal{cursor:pointer;outline:none;filter:brightness(.5) saturate(.7);transition:filter 2s}.on .pal{filter:none}.pal:focus-visible{outline:2px solid #ffd166}
 .zz{fill:#c6d3ee;font:italic 700 20px Georgia,serif;transition:opacity .5s}.zz text{animation:z 3s infinite}.zz text:nth-child(2){animation-delay:.5s;font-size:25px}.zz text:nth-child(3){animation-delay:1s;font-size:31px}
 @keyframes z{0%,100%{opacity:0}50%{opacity:.9}}
-.pal,.arm,.tail,.blink,#house{transform-box:fill-box}
+.pal,.arm,.tail,.blink,#house,#shead,#nose,#flame,.dog,.bot{transform-box:fill-box}
+.pal,.dog,.bot{transform-origin:50% 100%}#shead{transform-origin:50% 60%}#nose{transform-origin:0 50%}#flame{opacity:0;transform-origin:50% 0}
+#talk{position:absolute;inset:0;pointer-events:none;z-index:3}
+.bub{position:absolute;transform:translate(-50%,-100%);max-width:210px;width:max-content;padding:9px 14px;border-radius:18px;background:#fff;color:#1d2c47;font-size:17px;line-height:1.25;font-weight:600;text-align:center;box-shadow:0 3px 12px rgba(7,15,34,.35)}
+.bub:after{content:"";position:absolute;left:var(--tip,50%);bottom:-7px;width:14px;height:14px;margin-left:-7px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.splat{position:fixed;z-index:9;pointer-events:none;width:min(78vw,340px);left:50%;top:38%;margin-left:calc(min(78vw,340px)/-2);height:auto;transform:none;bottom:auto}
 .on .arm{transform-origin:0% 100%;animation:wave .7s 2.4s 8 alternate ease-in-out}@keyframes wave{to{transform:rotate(-32deg)}}
 .on .tail{transform-origin:0% 100%;animation:wag .22s 2.2s infinite alternate ease-in-out}@keyframes wag{from{transform:rotate(-9deg)}to{transform:rotate(14deg)}}
 .on .blink{transform-origin:50% 50%;animation:bl 4.6s 3s infinite}@keyframes bl{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .on #house{transform-origin:50% 100%;animation:wake .8s 1.8s}@keyframes wake{30%{transform:scale(1.03,.95)}60%{transform:scale(.98,1.04)}}
-.pal.hop{transform-origin:50% 100%;animation:hop .65s}@keyframes hop{20%{transform:scale(1.08,.88)}50%{transform:translateY(-26px) scale(.96,1.06)}80%{transform:scale(1.05,.93)}}
+
 .heart{fill:#ff8c98;transform-box:fill-box;animation:up 3.4s ease-out forwards}@keyframes up{0%{opacity:0;transform:translate(0,6px) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-74px) scale(1.25)}}
 .bot,.isbot .dog{display:none}.isbot .bot{display:inline}
 #psst{margin-top:18px;font-size:17px;color:#4b5f87}
@@ -82,13 +88,14 @@ main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px 
  <path class="ground" d="M-600 304Q-200 280 0 296q100-10 195 0t195-4q200-14 600 10v60H-600z"/>
  <g id="snowman" class="pal" role="button" tabindex="0" aria-label="Snowman"><ellipse cx="66" cy="319" rx="32" ry="5" fill="#0b1730" opacity=".14"/>
   <path class="arm" d="M92 268l20-20M104 256l1-10M105 255l10-1" /><path class="twig" d="M41 270l-16 12M31 277l-9-1"/>
-  <circle class="snowb" cx="66" cy="290" r="29"/><circle class="snowb" cx="66" cy="245" r="22"/>
-  <path d="M48 262q18 10 36 0l2 8q-20 10-40 0z" fill="#e0564b"/><path d="M76 268l10-2 4 20-10 2z" fill="#c9443b"/>
+  <circle class="snowb" cx="66" cy="290" r="29"/><path d="M48 262q18 10 36 0l2 8q-20 10-40 0z" fill="#e0564b"/><path d="M76 268l10-2 4 20-10 2z" fill="#c9443b"/>
   <circle cx="66" cy="284" r="2.6" fill="#33415f"/><circle cx="66" cy="296" r="2.6" fill="#33415f"/>
+  <g id="shead"><circle class="snowb" cx="66" cy="245" r="22"/>
   <g class="blink"><circle cx="58" cy="242" r="3.4" fill="#26314b"/><circle cx="75" cy="242" r="3.4" fill="#26314b"/><circle cx="59.200" cy="240.800" r="1.100" fill="#fff"/><circle cx="76.200" cy="240.800" r="1.100" fill="#fff"/></g>
   <ellipse cx="52" cy="250" rx="4.500" ry="3" fill="#ffb3b8"/><ellipse cx="81" cy="250" rx="4.500" ry="3" fill="#ffb3b8"/>
-  <path d="M65 245l15 4-15 3z" fill="#ff9f4a"/><path d="M59 254q7 6 14 0" fill="none" stroke="#26314b" stroke-width="2" stroke-linecap="round"/>
-  <path d="M46 229q0-22 20-22t20 22z" fill="#3f7d57"/><rect x="42" y="223" width="48" height="10" rx="5" fill="#fbf1df"/><circle cx="66" cy="205" r="7" fill="#fbf1df"/></g>
+  <path d="M59 254q7 6 14 0" fill="none" stroke="#26314b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M46 229q0-22 20-22t20 22z" fill="#3f7d57"/><rect x="42" y="223" width="48" height="10" rx="5" fill="#fbf1df"/><circle cx="66" cy="205" r="7" fill="#fbf1df"/>
+  <path id="nose" d="M65 245l15 4-15 3z" fill="#ff9f4a"/></g></g>
  <g id="puppy" class="pal" role="button" tabindex="0" aria-label="Puppy"><g class="dog"><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
   <path class="tail" d="M344 300q18-4 16-20"/>
   <path d="M302 318q-4-40 20-40t24 40z" fill="#d99a5b"/><path d="M312 318q-2-28 10-28t10 28z" fill="#fbeedb"/>
@@ -99,7 +106,7 @@ main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px 
   <ellipse cx="322" cy="266" rx="4.500" ry="3.300" fill="#26314b"/><path d="M319 275h6v4a3 3 0 0 1-6 0z" fill="#ff8c98"/><path d="M315 272q3.500 4 7 0 3.500 4 7 0" fill="none" stroke="#26314b" stroke-width="1.800" stroke-linecap="round"/>
   <path d="M304 284q18 9 36 0l1 6q-19 9-38 0z" fill="#3f7d57"/><circle cx="322" cy="292" r="4" fill="#ffd166"/>
   <path d="M305 243q2-26 24-26 14 1 18 16-9-6-10 10z" fill="#e0564b"/><rect x="301" y="238" width="42" height="9" rx="4.500" fill="#fff8ea"/><circle cx="348" cy="236" r="5.500" fill="#fff8ea"/></g>
-  <g class="bot"><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
+  <g class="bot"><path id="flame" d="M307 319q7 34 14 0zM325 319q7 34 14 0z" fill="#ffb347"/><ellipse cx="322" cy="319" rx="28" ry="4.500" fill="#0b1730" opacity=".14"/>
   <path class="tail" style="stroke:#7fb7c9;stroke-width:6" d="M345 296q15-2 15-17"/><path d="M299 296q-12 4-11 15" fill="none" stroke="#7fb7c9" stroke-width="6" stroke-linecap="round"/>
   <rect x="308" y="308" width="11" height="11" rx="4" fill="#5b93a6"/><rect x="326" y="308" width="11" height="11" rx="4" fill="#5b93a6"/>
   <rect x="300" y="280" width="44" height="32" rx="12" fill="#9ed3e2"/><path d="M322 304c-9-6-10-13-5-14 3 0 5 3 5 4 0-1 2-4 5-4 5 1 4 8-5 14z" fill="#ff8c98"/>
@@ -109,15 +116,15 @@ main{position:relative;max-width:480px;margin:0 auto;padding:6px 28px calc(36px 
   <path d="M316 267q6 5 12 0" fill="none" stroke="#8ff0d2" stroke-width="2.200" stroke-linecap="round"/>
   <path d="M305 243q2-26 24-26 14 1 18 16-9-6-10 10z" fill="#e0564b"/><rect x="301" y="238" width="42" height="9" rx="4.500" fill="#fff8ea"/><circle cx="348" cy="236" r="5.500" fill="#fff8ea"/></g></g>
 </svg>
-<div id="hello">Merry Christmas,</div><canvas id="c"></canvas></div>
+<div id="hello">Merry Christmas,</div><canvas id="c"></canvas><div id="talk" aria-live="polite"></div></div>
 <main><button id="plug" type="button">Turn on the lights</button>
 <div id="note" aria-live="polite"><p id="msg"></p><p id="wish"></p><p id="sig">Amber</p><p id="psst"></p><button id="lang" type="button"></button></div>
 <p id="lost">This card opens from the link Amber sent you.<br>Esta tarjeta se abre con el enlace que Amber te mandó.</p></main>
 <script>
 const $=i=>document.getElementById(i),B=document.body,still=matchMedia('(prefers-reduced-motion:reduce)').matches
 const COL=['#ff5a4d','#ffd166','#5fd38d','#6db7ff','#ff9f4a']
-const T={en:{hello:'Merry Christmas,',plug:'Turn on the lights',wish:'I hope your Christmas is warm, full and restful. Merry Christmas to you and yours.',psst:'Psst: tap the snowman and the puppy.',other:'Leer en español'},
-es:{hello:'Feliz Navidad,',plug:'Enciende las luces',wish:'Te deseo una Navidad cálida, llena de cariño y de descanso. Feliz Navidad para ti y los tuyos.',psst:'Psst: toca el muñeco de nieve y al perrito.',other:'Read in English'}}
+const T={en:{hello:'Merry Christmas,',plug:'Turn on the lights',wish:'I hope your Christmas is warm, full and restful. Merry Christmas to you and yours.',psst:'Psst: tap the snowman and the puppy. Then tap them again.',achoo:'ACHOO!',crunch:'Crunch. Thanks!',hey:'Hey! My nose!',fight:'Snowball fight!',whoa:'Whoaaa!',fine:"I'm fine. This is fine.",hot:'Who turned up the heat?',better:'Much better.',zoom:'ZOOMIES!',pant:'Worth it.',sing:'♪ Jingle AWOOOO ♪',shake:'Shake, shake, shake!',flip:'Watch this!',tada:'Ta-da!',other:'Leer en español'},
+es:{hello:'Feliz Navidad,',plug:'Enciende las luces',wish:'Te deseo una Navidad cálida, llena de cariño y de descanso. Feliz Navidad para ti y los tuyos.',psst:'Psst: toca el muñeco de nieve y al perrito. Luego tócalos otra vez.',achoo:'¡ACHÚ!',crunch:'Crunch. ¡Gracias!',hey:'¡Oye! ¡Mi nariz!',fight:'¡Guerra de nieve!',whoa:'¡Aaaah!',fine:'Estoy bien. Todo está bien.',hot:'¿Quién subió la calefacción?',better:'Mucho mejor.',zoom:'¡A CORRER!',pant:'Valió la pena.',sing:'♪ Navidad, AUUUU ♪',shake:'¡A sacudirse!',flip:'¡Mira esto!',tada:'¡Tarán!',other:'Read in English'}}
 let card=null,lang=(navigator.language||'').startsWith('es')?'es':'en',onAt=0
 const roof=$('bulbs'),bulbs=[]
 for(let i=0;i<=22;i++){const t=i/22,x=84+222*t,y=Math.max(103,189-(111-Math.abs(x-195))*.87)+(i%2)*2
@@ -130,7 +137,41 @@ $('plug').onclick=()=>{if(!card){early=true;return}B.classList.add('on');onAt=pe
  document.querySelectorAll('.win').forEach((w,i)=>setTimeout(()=>w.classList.add('lit'),still?0:900+i*380))}
 function heart(x,y){const h=document.createElementNS('http://www.w3.org/2000/svg','path');h.setAttribute('d',`M${x} ${y}c-3-7-13-5-11 3 1 5 7 8 11 12 4-4 10-7 11-12 2-8-8-10-11-3z`);h.classList.add('heart');h.style.setProperty('--dx',(Math.random()*30-10)+'px');$('hearts').append(h);setTimeout(()=>h.remove(),3400)}
 if(!still)setInterval(()=>{if(onAt&&performance.now()-onAt>2200&&!document.hidden)heart(263,66)},1300)
-for(const [n,x,y] of [['snowman',66,196],['puppy',328,208]]){const e=$(n),go=()=>{if(!onAt)return;e.classList.remove('hop');e.getBoundingClientRect();e.classList.add('hop');for(let i=0;i<3;i++)setTimeout(()=>heart(x-14+i*14,y),i*130)};e.onclick=go;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();go()}}}
+const say=(who,text,ms=1700)=>{if(!text)return;const R=$('scene').getBoundingClientRect(),q=(who=='snowman'?$('shead'):$('puppy')).getBoundingClientRect(),b=document.createElement('div');document.querySelectorAll('.bub.'+who).forEach(o=>o.remove());b.className='bub '+who;b.textContent=text;$('talk').append(b)
+ const hw=b.offsetWidth/2,cx=q.left+q.width/2-R.left,x=Math.max(hw+8,Math.min(R.width-hw-8,cx));b.style.left=x+'px';b.style.top=Math.max(b.offsetHeight+4,q.top-R.top-10)+'px';b.style.setProperty('--tip',hw+cx-x+'px')
+ if(!still)b.animate([{scale:.3,opacity:0},{scale:1.08,opacity:1,offset:.7},{scale:1,opacity:1}],{duration:220});setTimeout(()=>b.remove(),ms)}
+const nap=ms=>new Promise(r=>setTimeout(r,ms)),mv=(e,k,o)=>(typeof e=='string'?$(e):e).animate(k,typeof o=='number'?{duration:o,easing:'ease-in-out'}:o).finished
+let AC;function snd(f,to,d=.15,type='sine',v=.09,at=0){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),n=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(n).connect(AC.destination);o.start(t);o.stop(t+d)}catch{}}
+const woof=(at=0)=>{snd(420,150,.13,'sawtooth',.07,at);snd(300,110,.12,'square',.03,at)},boing=()=>snd(160,620,.28,'triangle',.12)
+let bits=[],party=0
+function puff(id,n,cols){const R=$('scene').getBoundingClientRect(),q=$(id).getBoundingClientRect(),x=q.left+q.width/2-R.left,y=q.top+q.height*.6-R.top;for(let i=0;i<n;i++){const a=Math.random()*6.28,v=1.5+Math.random()*5.5;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,r:1.5+Math.random()*3.5,l:1,c:cols?cols[i%cols.length]:'#fff'})}}
+function jam(ms){party=performance.now()+ms;const f=[262,262,294,262,349,330];f.forEach((n,i)=>snd(n*2,n*2,.2,'triangle',.07,i*.26));const k=setInterval(()=>{const o=Math.floor(performance.now()/130);bulbs.forEach((b,i)=>b.style.fill=COL[(i+o)%5]);if(performance.now()>party)clearInterval(k)},130)}
+const L=k=>(card.lines&&card.lines[lang][k])||T[lang][k],bot=()=>!!card.bot,buddy=()=>document.querySelector(bot()?'.bot':'.dog')
+const GAGS={snowman:[
+ async()=>{say('snowman','Ah… ah…',900);await mv('shead',[{transform:'rotate(0)'},{transform:'rotate(-16deg)'}],{duration:900,fill:'forwards',easing:'ease-out'});say('snowman',L('achoo'),1100);snd(900,120,.3,'sawtooth',.08);puff('nose',16)
+  mv('shead',[{transform:'rotate(-16deg)'},{transform:'rotate(14deg)'},{transform:'rotate(0)'}],{duration:420,fill:'forwards'});await mv('nose',[{transform:'none'},{transform:'translate(125px,-64px) rotate(400deg) scale(1.5)'},{transform:'translate(246px,16px) rotate(760deg) scale(1.3)'}],{duration:750,fill:'forwards'})
+  $('nose').style.opacity=0;say('puppy',L('crunch'),1500);snd(900,300,.05,'square',.06);snd(700,250,.05,'square',.06,.12);snd(800,200,.05,'square',.06,.24);puff('puppy',9,['#ff9f4a']);await mv(buddy(),[{transform:'none'},{transform:'scale(1.07,.92)'},{transform:'none'},{transform:'scale(1.07,.92)'},{transform:'none'}],520)
+  await nap(500);say('snowman',L('hey'),1300);await nap(700);$('nose').style.opacity='';boing();await mv('nose',[{transform:'scale(0)'},{transform:'scale(1.7)'},{transform:'none'}],{duration:450,fill:'forwards'})},
+ async()=>{say('snowman',L('fight'),1300);await mv('snowman',[{transform:'none'},{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'none'}],700);snd(300,1100,.25,'sine',.08)
+  const v=document.createElementNS(NS,'svg');v.setAttribute('viewBox','0 0 200 200');v.classList.add('splat');v.innerHTML='<g fill="#fff"><circle cx="100" cy="98" r="56"/><circle cx="52" cy="70" r="24"/><circle cx="150" cy="66" r="27"/><circle cx="46" cy="126" r="25"/><circle cx="150" cy="134" r="28"/><circle cx="98" cy="40" r="22"/><circle cx="104" cy="156" r="24"/><circle cx="18" cy="52" r="8"/><circle cx="184" cy="38" r="9"/><circle cx="188" cy="160" r="7"/><circle cx="24" cy="168" r="10"/></g><circle cx="80" cy="92" r="6" fill="#26314b"/><circle cx="120" cy="92" r="6" fill="#26314b"/><path d="M84 112q16 14 32 0" fill="none" stroke="#26314b" stroke-width="5" stroke-linecap="round"/>';B.append(v)
+  await mv(v,[{transform:'translate(-30vw,12vh) scale(.04)'},{transform:'scale(1.12)',offset:.85},{transform:'scale(1)'}],{duration:430,easing:'ease-in'});snd(180,50,.22,'square',.1);if(navigator.vibrate)navigator.vibrate(40);await nap(650);await mv(v,[{transform:'none',opacity:1},{transform:'translateY(46vh) scaleY(1.35)',opacity:0}],{duration:1300,easing:'ease-in'});v.remove()},
+ async()=>{say('snowman',L('whoa'),480);await nap(500);boing();await mv('shead',[{transform:'translateY(0) rotate(0deg)',easing:'ease-out'},{transform:'translateY(-95px) rotate(540deg)',offset:.45,easing:'ease-in'},{transform:'translateY(0) rotate(1080deg)',offset:.84},{transform:'translateY(-10px) rotate(1080deg)',offset:.92},{transform:'translateY(0) rotate(1080deg)'}],{duration:1900,easing:'linear'});puff('shead',12);say('snowman',L('fine'),1300);await nap(900)},
+ async()=>{say('snowman',L('hot'),1500);snd(500,90,1.1,'sine',.08);await mv('snowman',[{transform:'none'},{transform:'scale(1.5,.24)'}],{duration:1200,fill:'forwards'});await nap(900);boing();puff('snowman',14);$('snowman').getAnimations().filter(a=>!(a instanceof CSSAnimation)).forEach(a=>a.cancel());await mv('snowman',[{transform:'scale(1.5,.24)'},{transform:'scale(.8,1.3)'},{transform:'scale(1.12,.9)'},{transform:'none'}],600);say('snowman',L('better'),1300);await nap(500)}],
+puppy:[
+ async()=>{say('puppy',L('zoom'),700);woof();woof(.2);await nap(500);const run=mv('puppy',[{transform:'none',easing:'ease-in'},{transform:'translateX(170px)',offset:.22,easing:'step-end'},{transform:'translateX(-440px)',offset:.23,easing:'linear'},{transform:'translateX(170px)',offset:.6,easing:'step-end'},{transform:'translateX(-440px)',offset:.61,easing:'ease-out'},{transform:'none'}],2700)
+  buddy().animate([{transform:'rotate(7deg)'},{transform:'translateY(-17px) rotate(-7deg)'},{transform:'rotate(7deg)'}],{duration:225,iterations:12});const k=setInterval(()=>puff('puppy',3),90);await nap(800);say('snowman','?!',1200);await run;clearInterval(k);say('puppy',L('pant'),1300);await nap(500)},
+ async()=>{jam(3200);say('puppy',L('sing'),2900);await mv(buddy(),[{transform:'none'},{transform:'rotate(-13deg) translateY(-7px)'},{transform:'rotate(13deg)'},{transform:'none'}],{duration:520,iterations:6});mv('snowman',[{transform:'none'},{transform:'translateY(-18px)'},{transform:'none'}],400)},
+ async()=>{say('puppy',L('shake'),1200);const k=setInterval(()=>puff('puppy',12),90);snd(90,140,1,'sawtooth',.04);wind=3;await mv(buddy(),[{transform:'rotate(-11deg)'},{transform:'rotate(11deg)'}],{duration:75,iterations:14,direction:'alternate'});clearInterval(k)},
+ async()=>{say('puppy',L('flip'),900);await nap(400);boing();await mv('puppy',[{transform:'none'},{transform:'scale(1.1,.8)',offset:.15},{transform:'translateY(-105px) rotate(-190deg)',offset:.55},{transform:'rotate(-360deg)',offset:.88},{transform:'scale(1.12,.85) rotate(-360deg)',offset:.94},{transform:'rotate(-360deg)'}],1150);woof();puff('puppy',26,COL);say('puppy',L('tada'),1300);await nap(400)}],
+robot:[
+ async()=>{const c=L('chat')||[];for(let i=0;i<c.length;i++){const w=i%2?'snowman':'puppy';say(w,c[i],1150);for(let k=0;k<3;k++){const f=(i%2?300:700)+Math.random()*500;snd(f,f*1.2,.07,'square',.035,k*.1)}mv(i%2?$('shead'):buddy(),[{transform:'none'},{transform:'translateY(-6px) rotate(5deg)'},{transform:'none'}],260);await nap(1050)}},
+ async()=>{for(const n of ['3','2','1']){say('puppy',n,420);snd(520,520,.12,'square',.05);await nap(450)}const f=$('flame');f.style.opacity=1;f.animate([{transform:'scaleY(.7)'},{transform:'scaleY(1.3)'}],{duration:90,iterations:40,direction:'alternate'});snd(70,300,1.2,'sawtooth',.07);const k=setInterval(()=>puff('puppy',4,['#ffb347','#fff']),70);await mv('puppy',[{transform:'none'},{transform:'translateY(-4px)',offset:.2},{transform:'translateY(-420px)'}],{duration:1200,easing:'ease-in'});clearInterval(k);say('snowman','…',900);$('puppy').style.opacity=0;await nap(900);$('puppy').style.opacity='';snd(900,140,.8,'sine',.08);await mv('puppy',[{transform:'translateY(-420px) rotate(180deg)',easing:'ease-in'},{transform:'translateY(0) rotate(360deg)',offset:.8},{transform:'scale(1.3,.6) rotate(360deg)',offset:.88},{transform:'rotate(360deg)'}],1000);f.style.opacity='';puff('puppy',26);say('puppy',L('land'),1700);await nap(700)},
+ async()=>{say('puppy',L('scan'),1700);for(let k=0;k<6;k++)snd(600+k*90,640+k*90,.08,'square',.04,k*.22);await mv(buddy(),[{transform:'none'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'none'}],{duration:800,iterations:2});await nap(150);say('puppy',L('result'),2400);snd(660,990,.3,'triangle',.09);await nap(1300)},
+ async()=>{jam(3200);say('puppy',L('dance'),2800);await mv(buddy(),[{transform:'none'},{transform:'translateX(-13px) scaleX(-1)'},{transform:'translateY(-15px)'},{transform:'translateX(13px) rotate(12deg)'},{transform:'none'}],{duration:640,iterations:5})}]}
+const turn={snowman:0,puppy:0};let busy=false
+for(const id of ['snowman','puppy']){const e=$(id),go=async()=>{if(!onAt||busy)return;const set=GAGS[id=='puppy'&&bot()?'robot':id],n=turn[id]++%set.length
+  if(still){say(id,L(id=='puppy'?'tada':'fine'));return}
+  busy=true;B.dataset.gag=id+n;try{await set[n]()}finally{busy=false;B.dataset.gag='';B.dataset.did=(B.dataset.did||'')+' '+id+n}};e.onclick=go;e.onkeydown=v=>{if(v.key=='Enter'||v.key==' '){v.preventDefault();go()}}}
 const cv=$('c'),g=cv.getContext('2d');let W,H,pts=[],flakes=[],wind=0
 function size(){const r=$('scene').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,3);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)
  flakes=Array.from({length:Math.min(130,W/4)},()=>({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,p:Math.random()*6}));letters()}
@@ -146,12 +187,14 @@ function letters(){pts=[];if(!card)return
 addEventListener('pointermove',e=>wind=Math.max(-3,Math.min(3,wind+(e.movementX||0)*.05)))
 addEventListener('resize',size)
 function draw(t){g.clearRect(0,0,W,H);wind*=.985
- for(const p of pts){const dt=onAt?t-onAt-1300-p.x/W*1500:-1,lit=onAt&&(still||dt>0)
-  if(lit){const k=still?1:.8+.2*Math.sin(t/420+p.x*7+p.y);g.globalAlpha=.2*k;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r*2.3,0,7);g.fill();g.globalAlpha=k;g.beginPath();g.arc(p.x,p.y,p.r*1.15,0,7);g.fill();g.globalAlpha=.8*k;g.fillStyle='#fff';g.beginPath();g.arc(p.x-p.r*.2,p.y-p.r*.2,p.r*.42,0,7);g.fill()}
+ const jamming=t<party
+ for(const p of pts){const dt=onAt?t-onAt-1300-p.x/W*1500:-1,lit=onAt&&(still||dt>0),C=jamming?COL[Math.floor(p.x/26+t/130)%5]:p.c
+  if(lit){const k=still?1:.8+.2*Math.sin(t/420+p.x*7+p.y);g.globalAlpha=.2*k;g.fillStyle=C;g.beginPath();g.arc(p.x,p.y,p.r*2.3,0,7);g.fill();g.globalAlpha=k;g.beginPath();g.arc(p.x,p.y,p.r*1.15,0,7);g.fill();g.globalAlpha=.8*k;g.fillStyle='#fff';g.beginPath();g.arc(p.x-p.r*.2,p.y-p.r*.2,p.r*.42,0,7);g.fill()}
   else{g.globalAlpha=.75;g.fillStyle='#41507a';g.beginPath();g.arc(p.x,p.y,p.r*.9,0,7);g.fill()}}
  g.fillStyle='#fff'
  for(const s of flakes){if(!still){s.y+=.25+s.r*.28;s.x+=Math.sin(t/1400+s.p)*.3+wind*s.r*.5;if(s.y>H){s.y=-4;s.x=Math.random()*W}s.x=(s.x+W)%W}
   g.globalAlpha=.3+s.r*.2;g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill()}
+ bits=bits.filter(b=>b.l>0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.16;b.l-=.02;g.globalAlpha=Math.max(0,b.l);g.fillStyle=b.c;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.fill()}
  g.globalAlpha=1;requestAnimationFrame(draw)}
 const un=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
 async function open(){try{const k=un(location.hash.slice(1));if(k.length!=16)throw 0
